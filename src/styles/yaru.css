@@ -448,6 +448,78 @@ body {
   transform: scale(1.04);
 }
 
+/* Language Toggle (IN/ENG) */
+.lang-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  height: 36px;
+  padding: 0 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  user-select: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.lang-toggle:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-highlight);
+  transform: scale(1.03);
+}
+
+.lang-toggle[data-lang="en"] {
+  border-color: var(--border-highlight);
+  color: var(--color-primary);
+}
+
+.lang-toggle.is-loading {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.lang-icon {
+  font-size: 0.88rem;
+  line-height: 1;
+}
+
+/* Hidden Google Translate mount & chrome suppression */
+.gt-hidden {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+body {
+  top: 0 !important;
+}
+
+.goog-te-banner-frame.skiptranslate,
+iframe.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-te-gadget {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+.goog-text-highlight {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
 /* Main Workspace */
 .workspace {
   flex: 1 1 auto;
@@ -1346,6 +1418,12 @@ body.is-resizing-split {
     font-size: 0.94rem;
   }
 
+  .lang-toggle {
+    height: 34px;
+    padding: 0 0.52rem;
+    font-size: 0.7rem;
+  }
+
   .workspace {
     height: auto;
     min-height: calc(100dvh - 104px - 38px - 56px);
@@ -1403,7 +1481,9 @@ body.is-resizing-split {
   .app-footer,
   .toast-container,
   .drop-overlay,
-  .code-copy-btn {
+  .code-copy-btn,
+  .lang-toggle,
+  .gt-hidden {
     display: none !important;
   }
 

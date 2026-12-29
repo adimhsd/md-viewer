@@ -8,7 +8,8 @@ const STORAGE_KEYS = {
   content: 'md_viewer_content_v1',
   filename: 'md_viewer_filename_v1',
   syncScroll: 'md_viewer_sync_scroll_v1',
-  splitRatio: 'md_viewer_split_ratio_v1'
+  splitRatio: 'md_viewer_split_ratio_v1',
+  lang: 'md_viewer_lang_v1'
 };
 
 const MIN_SPLIT_PCT = 20;
@@ -34,6 +35,8 @@ const tocToggleBtn = document.getElementById('toc-toggle-btn');
 const tocCloseBtn = document.getElementById('toc-close-btn');
 const themeToggleBtn = document.getElementById('theme-toggle');
 const themeToggleIcon = document.getElementById('theme-toggle-icon');
+const langToggleBtn = document.getElementById('lang-toggle');
+const langToggleLabel = document.getElementById('lang-toggle-label');
 const fileNameInput = document.getElementById('file-name-input');
 const openFileBtn = document.getElementById('open-file-btn');
 const fileInput = document.getElementById('file-input');
@@ -231,7 +234,8 @@ function enhanceCodeBlocks(container) {
     }
 
     const wrap = document.createElement('div');
-    wrap.className = 'code-block-wrap';
+    wrap.className = 'code-block-wrap notranslate';
+    wrap.setAttribute('translate', 'no');
 
     const header = document.createElement('div');
     header.className = 'code-block-header';
@@ -885,9 +889,174 @@ if (splitResizer && editorPane && previewPane) {
   });
 }
 
+// Google Translate language toggle (IN / ENG)
+let currentLang = 'id';
+let gtLoadPromise = null;
+
+function setGoogTransCookie(lang) {
+  const host = window.location.hostname;
+  const isIpOrLocal = !host || !host.includes('.') || /^(\d{1,3}\.){3}\d{1,3}$/.test(host);
+
+  if (lang === 'en') {
+    document.cookie = 'googtrans=/id/en; path=/; SameSite=Lax';
+    if (!isIpOrLocal) {
+      document.cookie = `googtrans=/id/en; path=/; domain=.${host}; SameSite=Lax`;
+    }
+    return;
+  }
+
+  document.cookie = 'googtrans=/id/id; path=/; SameSite=Lax';
+  document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax';
+  if (!isIpOrLocal) {
+    document.cookie = `googtrans=/id/id; path=/; domain=.${host}; SameSite=Lax`;
+    document.cookie = `googtrans=; path=/; domain=.${host}; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax`;
+  }
+}
+
+function readInitialLang() {
+  if (/(?:^|;\s*)googtrans=\/id\/en(?:;|$)/.test(document.cookie)) {
+    return 'en';
+  }
+  const saved = readStorage(STORAGE_KEYS.lang, 'id');
+  return saved === 'en' ? 'en' : 'id';
+}
+
+function updateLangButtonUI(lang) {
+  const next = lang === 'en' ? 'en' : 'id';
+  currentLang = next;
+  htmlEl.setAttribute('lang', next);
+
+  if (langToggleBtn) {
+    langToggleBtn.setAttribute('data-lang', next);
+    const label = next === 'en' ? 'Ganti bahasa ke Indonesia (IN)' : 'Ganti bahasa ke English (ENG)';
+    langToggleBtn.setAttribute('aria-label', label);
+    langToggleBtn.setAttribute('title', label);
+  }
+  if (langToggleLabel) {
+    langToggleLabel.textContent = next === 'en' ? 'ENG' : 'IN';
+  }
+}
+
+function waitForTranslateCombo(timeoutMs = 6000) {
+  return new Promise((resolve, reject) => {
+    const start = Date.now();
+    const timer = window.setInterval(() => {
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo) {
+        window.clearInterval(timer);
+        resolve(combo);
+      } else if (Date.now() - start >= timeoutMs) {
+        window.clearInterval(timer);
+        reject(new Error('Google Translate combo timeout'));
+      }
+    }, 120);
+  });
+}
+
+function ensureGoogleTranslateLoaded() {
+  const existingCombo = document.querySelector('.goog-te-combo');
+  if (existingCombo) return Promise.resolve(existingCombo);
+
+  if (!gtLoadPromise) {
+    gtLoadPromise = new Promise((resolve, reject) => {
+      window.googleTranslateElementInit = () => {
+        try {
+          // eslint-disable-next-line no-new
+          new window.google.translate.TranslateElement(
+            {
+              pageLanguage: 'id',
+              includedLanguages: 'id,en',
+              autoDisplay: false
+            },
+            'google_translate_element'
+          );
+          waitForTranslateCombo().then(resolve).catch(reject);
+        } catch (err) {
+          reject(err);
+        }
+      };
+
+      const script = document.createElement('script');
+      script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+      script.async = true;
+      script.onerror = () => reject(new Error('Google Translate script failed'));
+      document.head.appendChild(script);
+    }).catch((err) => {
+      gtLoadPromise = null;
+      throw err;
+    });
+  }
+
+  return gtLoadPromise;
+}
+
+async function switchLanguage(targetLang, { silent = false } = {}) {
+  const next = targetLang === 'en' ? 'en' : 'id';
+
+  // Flush editor draft & filename before any translation/reload
+  writeStorage(STORAGE_KEYS.content, mdInput.value);
+  writeStorage(STORAGE_KEYS.filename, sanitizeFilename(fileNameInput.value));
+  writeStorage(STORAGE_KEYS.lang, next);
+  setGoogTransCookie(next);
+
+  if (next === 'en') {
+    if (langToggleBtn) {
+      langToggleBtn.classList.add('is-loading');
+      langToggleBtn.disabled = true;
+    }
+    try {
+      const combo = await ensureGoogleTranslateLoaded();
+      combo.value = 'en';
+      combo.dispatchEvent(new Event('change', { bubbles: true }));
+      updateLangButtonUI('en');
+      if (!silent) {
+        showToast('Bahasa diubah ke English (ENG).', 'success');
+      }
+    } catch {
+      writeStorage(STORAGE_KEYS.lang, 'id');
+      setGoogTransCookie('id');
+      updateLangButtonUI('id');
+      if (!silent) {
+        showToast('Gagal memuat Google Translate. Periksa koneksi internet Anda.', 'error');
+      }
+    } finally {
+      if (langToggleBtn) {
+        langToggleBtn.classList.remove('is-loading');
+        langToggleBtn.disabled = false;
+      }
+    }
+    return;
+  }
+
+  updateLangButtonUI('id');
+  const combo = document.querySelector('.goog-te-combo');
+  if (combo) {
+    combo.value = 'id';
+    combo.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  window.setTimeout(() => {
+    if (htmlEl.classList.contains('translated-ltr') || htmlEl.classList.contains('translated-rtl')) {
+      window.location.reload();
+    } else if (!silent) {
+      showToast('Bahasa dikembalikan ke Indonesia (IN).', 'success');
+    }
+  }, 250);
+}
+
+if (langToggleBtn) {
+  langToggleBtn.addEventListener('click', () => {
+    const next = currentLang === 'en' ? 'id' : 'en';
+    switchLanguage(next);
+  });
+}
+
 // Initialize app
 function init() {
   applyTheme(getCurrentTheme(), false);
+
+  const initialLang = readInitialLang();
+  updateLangButtonUI(initialLang);
 
   const savedSplit = Number.parseFloat(readStorage(STORAGE_KEYS.splitRatio, '50'));
   applySplitRatio(Number.isFinite(savedSplit) ? savedSplit : 50, false);
@@ -912,6 +1081,17 @@ function init() {
 
   updateStats(mdInput.value);
   renderMarkdown(mdInput.value);
+
+  if (initialLang === 'en') {
+    ensureGoogleTranslateLoaded()
+      .then((combo) => {
+        combo.value = 'en';
+        combo.dispatchEvent(new Event('change', { bubbles: true }));
+      })
+      .catch(() => {
+        // Leave button state cleanly reversible if offline
+      });
+  }
 }
 
 init();

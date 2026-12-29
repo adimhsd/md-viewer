@@ -59,13 +59,14 @@
         <div class="brand-group">
           <a href="#split" class="brand" aria-label="MD Viewer Beranda">
             <img src="/favicon.svg" alt="" class="brand-logo" width="28" height="28" />
-            <span class="brand-name">MD Viewer</span>
+            <span class="brand-name notranslate" translate="no">MD Viewer</span>
           </a>
           <label class="filename-pill" title="Ubah nama berkas dokumen">
             <span class="sr-only">Nama berkas</span>
             <input
               id="file-name-input"
-              class="filename-input"
+              class="filename-input notranslate"
+              translate="no"
               type="text"
               value="panduan-md-viewer.md"
               spellcheck="false"
@@ -128,8 +129,22 @@
 
           <button
             type="button"
+            id="lang-toggle"
+            class="lang-toggle notranslate"
+            translate="no"
+            aria-label="Ganti bahasa ke English (ENG)"
+            title="Ganti bahasa ke English (ENG)"
+            data-lang="id"
+          >
+            <span class="lang-icon" aria-hidden="true">🌐</span>
+            <span id="lang-toggle-label">IN</span>
+          </button>
+
+          <button
+            type="button"
             id="theme-toggle"
-            class="theme-toggle"
+            class="theme-toggle notranslate"
+            translate="no"
             aria-label="Ganti ke mode terang"
             title="Ganti ke mode terang"
           >
@@ -181,7 +196,8 @@
         <label class="sr-only" for="md-input">Isi dokumen Markdown</label>
         <textarea
           id="md-input"
-          class="md-textarea"
+          class="md-textarea notranslate"
+          translate="no"
           placeholder="Tulis Markdown di sini, atau seret berkas .md ke jendela ini..."
           spellcheck="false"
           autocomplete="off"
@@ -243,7 +259,8 @@
           href="https://adi-muhamad.my.id"
           target="_blank"
           rel="noopener noreferrer"
-          class="footer-link"
+          class="footer-link notranslate"
+          translate="no"
         >adi-muhamad.my.id</a>
       </p>
     </footer>
@@ -257,6 +274,8 @@
     </div>
 
     <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <div id="google_translate_element" class="gt-hidden" aria-hidden="true"></div>
 
     <script type="module" src="/src/main.js"></script>
   </body>
