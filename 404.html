@@ -46,11 +46,27 @@
           <button
             type="button"
             id="error-theme-toggle"
-            class="theme-toggle"
+            class="nav-icon-btn theme-toggle notranslate"
+            translate="no"
             aria-label="Ganti ke mode terang"
             title="Ganti ke mode terang"
           >
-            <span id="error-theme-icon" aria-hidden="true">☀️</span>
+            <span class="nav-icon-inner">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="nav-svg-icon theme-icon-sun">
+                <circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.18"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="nav-svg-icon theme-icon-moon">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="currentColor" fill-opacity="0.15"></path>
+              </svg>
+            </span>
           </button>
         </div>
       </div>
@@ -85,12 +101,10 @@
     <script>
       (function () {
         var btn = document.getElementById('error-theme-toggle');
-        var icon = document.getElementById('error-theme-icon');
-        if (!btn || !icon) return;
+        if (!btn) return;
         function sync() {
           var current = document.documentElement.getAttribute('data-theme') || 'dark';
           var isDark = current === 'dark';
-          icon.textContent = isDark ? '☀️' : '🌙';
           var label = isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap';
           btn.setAttribute('aria-label', label);
           btn.setAttribute('title', label);

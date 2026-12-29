@@ -34,9 +34,7 @@ const tocNav = document.getElementById('toc-nav');
 const tocToggleBtn = document.getElementById('toc-toggle-btn');
 const tocCloseBtn = document.getElementById('toc-close-btn');
 const themeToggleBtn = document.getElementById('theme-toggle');
-const themeToggleIcon = document.getElementById('theme-toggle-icon');
 const langToggleBtn = document.getElementById('lang-toggle');
-const langToggleLabel = document.getElementById('lang-toggle-label');
 const fileNameInput = document.getElementById('file-name-input');
 const openFileBtn = document.getElementById('open-file-btn');
 const fileInput = document.getElementById('file-input');
@@ -102,9 +100,6 @@ function applyTheme(theme, persist = false) {
   const metaScheme = document.querySelector('meta[name="color-scheme"]');
   if (metaScheme) metaScheme.setAttribute('content', next);
 
-  if (themeToggleIcon) {
-    themeToggleIcon.textContent = isDark ? '☀️' : '🌙';
-  }
   if (themeToggleBtn) {
     const label = isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap';
     themeToggleBtn.setAttribute('aria-label', label);
@@ -928,12 +923,17 @@ function updateLangButtonUI(lang) {
 
   if (langToggleBtn) {
     langToggleBtn.setAttribute('data-lang', next);
-    const label = next === 'en' ? 'Ganti bahasa ke Indonesia (IN)' : 'Ganti bahasa ke English (ENG)';
-    langToggleBtn.setAttribute('aria-label', label);
-    langToggleBtn.setAttribute('title', label);
-  }
-  if (langToggleLabel) {
-    langToggleLabel.textContent = next === 'en' ? 'ENG' : 'IN';
+    langToggleBtn.setAttribute('aria-pressed', next === 'en' ? 'true' : 'false');
+    const ariaLabel =
+      next === 'en'
+        ? 'English (Klik untuk ganti ke Bahasa Indonesia)'
+        : 'Bahasa Indonesia (Klik untuk ganti ke English)';
+    const title =
+      next === 'en'
+        ? 'English (Klik untuk Bahasa Indonesia)'
+        : 'Bahasa Indonesia (Klik untuk English)';
+    langToggleBtn.setAttribute('aria-label', ariaLabel);
+    langToggleBtn.setAttribute('title', title);
   }
 }
 

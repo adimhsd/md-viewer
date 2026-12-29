@@ -421,8 +421,10 @@ body {
   gap: 0.25rem;
 }
 
-/* Circular Icon-Only Theme Toggle */
-.theme-toggle {
+/* Circular Icon-Only Navbar Controls (Language & Theme) */
+.nav-icon-btn,
+.theme-toggle,
+.lang-toggle {
   appearance: none;
   display: inline-flex;
   align-items: center;
@@ -432,64 +434,59 @@ body {
   padding: 0;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+  background: var(--bg-card);
   color: var(--text-primary);
-  font-size: 1rem;
-  line-height: 1;
+  box-shadow: var(--shadow-card);
   cursor: pointer;
   flex-shrink: 0;
   user-select: none;
-  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
-.theme-toggle:hover {
-  background: var(--bg-hover);
+.nav-icon-btn:hover,
+.theme-toggle:hover,
+.lang-toggle:hover {
   border-color: var(--border-highlight);
-  transform: scale(1.04);
 }
 
-/* Language Toggle (IN/ENG) */
-.lang-toggle {
-  appearance: none;
+.nav-icon-inner {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.3rem;
-  height: 36px;
-  padding: 0 0.65rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
+}
+
+.nav-svg-icon {
   flex-shrink: 0;
-  user-select: none;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+  display: block;
 }
 
-.lang-toggle:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-highlight);
-  transform: scale(1.03);
+.theme-icon-sun {
+  color: var(--accent-amber);
 }
 
-.lang-toggle[data-lang="en"] {
-  border-color: var(--border-highlight);
-  color: var(--color-primary);
+.theme-icon-moon {
+  color: var(--color-aubergine);
+}
+
+[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+:root:not([data-theme="dark"]) .theme-icon-sun {
+  display: none;
+}
+
+.lang-toggle[data-lang="id"] .flag-icon-en {
+  display: none;
+}
+
+.lang-toggle[data-lang="en"] .flag-icon-id {
+  display: none;
 }
 
 .lang-toggle.is-loading {
   opacity: 0.7;
   cursor: wait;
-}
-
-.lang-icon {
-  font-size: 0.88rem;
-  line-height: 1;
 }
 
 /* Hidden Google Translate mount & chrome suppression */
@@ -1412,16 +1409,12 @@ body.is-resizing-split {
     display: none;
   }
 
-  .theme-toggle {
+  .nav-icon-btn,
+  .theme-toggle,
+  .lang-toggle {
     width: 34px;
     height: 34px;
-    font-size: 0.94rem;
-  }
-
-  .lang-toggle {
-    height: 34px;
-    padding: 0 0.52rem;
-    font-size: 0.7rem;
+    padding: 0;
   }
 
   .workspace {

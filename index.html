@@ -130,25 +130,64 @@
           <button
             type="button"
             id="lang-toggle"
-            class="lang-toggle notranslate"
+            class="nav-icon-btn lang-toggle notranslate"
             translate="no"
-            aria-label="Ganti bahasa ke English (ENG)"
-            title="Ganti bahasa ke English (ENG)"
+            aria-label="Bahasa Indonesia (Klik untuk ganti ke English)"
+            aria-pressed="false"
+            title="Bahasa Indonesia (Klik untuk English)"
             data-lang="id"
           >
-            <span class="lang-icon" aria-hidden="true">🌐</span>
-            <span id="lang-toggle-label">IN</span>
+            <span class="nav-icon-inner">
+              <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" class="nav-svg-icon flag-icon-id">
+                <defs>
+                  <clipPath id="nav-flag-id"><circle cx="12" cy="12" r="11"></circle></clipPath>
+                </defs>
+                <g clip-path="url(#nav-flag-id)">
+                  <rect x="0" y="0" width="24" height="12" fill="#CE1126"></rect>
+                  <rect x="0" y="12" width="24" height="12" fill="#FFFFFF"></rect>
+                </g>
+                <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"></circle>
+              </svg>
+              <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" class="nav-svg-icon flag-icon-en">
+                <defs>
+                  <clipPath id="nav-flag-en"><circle cx="12" cy="12" r="11"></circle></clipPath>
+                </defs>
+                <g clip-path="url(#nav-flag-en)">
+                  <rect x="0" y="0" width="24" height="24" fill="#012169"></rect>
+                  <path d="M0 0L24 24M24 0L0 24" stroke="#FFFFFF" stroke-width="4.5"></path>
+                  <path d="M0 0L24 24M24 0L0 24" stroke="#C8102E" stroke-width="2"></path>
+                  <path d="M12 0V24M0 12H24" stroke="#FFFFFF" stroke-width="6.5"></path>
+                  <path d="M12 0V24M0 12H24" stroke="#C8102E" stroke-width="3.5"></path>
+                </g>
+                <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"></circle>
+              </svg>
+            </span>
           </button>
 
           <button
             type="button"
             id="theme-toggle"
-            class="theme-toggle notranslate"
+            class="nav-icon-btn theme-toggle notranslate"
             translate="no"
             aria-label="Ganti ke mode terang"
             title="Ganti ke mode terang"
           >
-            <span id="theme-toggle-icon" aria-hidden="true">☀️</span>
+            <span class="nav-icon-inner">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="nav-svg-icon theme-icon-sun">
+                <circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.18"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="nav-svg-icon theme-icon-moon">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="currentColor" fill-opacity="0.15"></path>
+              </svg>
+            </span>
           </button>
         </div>
       </div>
