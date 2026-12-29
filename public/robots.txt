@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /health
+Disallow: /healthz
+
+Sitemap: https://md-viewer.cloud.run/sitemap.xml

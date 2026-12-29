@@ -3,25 +3,98 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MD Viewer | Split</title>
+    <title>MD Viewer | Pembaca &amp; Editor Markdown Online Cepat</title>
     <meta
       name="description"
-      content="Pembaca dan editor Markdown cepat dengan pratinjau langsung, daftar isi otomatis, dan tema gelap/terang bergaya Ubuntu Yaru."
+      content="MD Viewer adalah pembaca dan editor Markdown online gratis dengan pratinjau langsung, daftar isi otomatis, panel split fleksibel, ekspor HTML/PDF, dan tema Ubuntu Yaru."
     />
-    <meta property="og:title" content="MD Viewer | Pembaca &amp; Editor Markdown" />
+    <meta
+      name="keywords"
+      content="MD Viewer, pembaca markdown online, editor markdown online, markdown viewer, markdown live preview, konversi markdown ke html, ekspor pdf markdown, ubuntu yaru"
+    />
+    <meta name="author" content="Adi Muhamad Muhsidi" />
+    <meta name="application-name" content="MD Viewer" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://md-viewer.cloud.run/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MD Viewer" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="https://md-viewer.cloud.run/" />
+    <meta property="og:title" content="MD Viewer | Pembaca &amp; Editor Markdown Online Cepat" />
     <meta
       property="og:description"
-      content="Buka, tulis, pratinjau, dan ekspor dokumen Markdown dengan nyaman langsung dari peramban."
+      content="Buka, tulis, pratinjau langsung, dan ekspor dokumen Markdown (.md, HTML, PDF) dengan daftar isi otomatis, panel split fleksibel, dan tema gelap/terang Ubuntu Yaru."
     />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="MD Viewer | Pembaca &amp; Editor Markdown" />
+    <meta property="og:image" content="https://md-viewer.cloud.run/og-preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1225" />
+    <meta property="og:image:height" content="850" />
+    <meta
+      property="og:image:alt"
+      content="Pratinjau antarmuka MD Viewer dengan panel editor Markdown dan pratinjau langsung bertema Ubuntu Yaru"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://md-viewer.cloud.run/" />
+    <meta name="twitter:title" content="MD Viewer | Pembaca &amp; Editor Markdown Online Cepat" />
     <meta
       name="twitter:description"
-      content="Buka, tulis, pratinjau, dan ekspor dokumen Markdown dengan nyaman langsung dari peramban."
+      content="Buka, tulis, pratinjau langsung, dan ekspor dokumen Markdown (.md, HTML, PDF) dengan daftar isi otomatis dan tema Ubuntu Yaru."
     />
+    <meta name="twitter:image" content="https://md-viewer.cloud.run/og-preview.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Pratinjau antarmuka MD Viewer dengan panel editor Markdown dan pratinjau langsung bertema Ubuntu Yaru"
+    />
+
     <meta name="theme-color" content="#1e1e1e" />
     <meta name="color-scheme" content="dark" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "MD Viewer",
+        "alternateName": "Pembaca & Editor Markdown Online",
+        "url": "https://md-viewer.cloud.run/",
+        "description": "MD Viewer adalah pembaca dan editor Markdown online gratis dengan pratinjau langsung, daftar isi otomatis, panel split yang dapat digeser, penyorotan sintaks kode, ekspor Markdown/HTML/PDF, dan tema gelap/terang Ubuntu Yaru.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "inLanguage": ["id", "en"],
+        "isAccessibleForFree": true,
+        "image": "https://md-viewer.cloud.run/og-preview.png",
+        "screenshot": "https://md-viewer.cloud.run/og-preview.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "IDR"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Adi Muhamad Muhsidi",
+          "url": "https://adi-muhamad.my.id"
+        },
+        "featureList": [
+          "Pratinjau Markdown langsung (Split, Editor, Pratinjau)",
+          "Daftar isi otomatis dengan scrollspy",
+          "Panel split fleksibel yang dapat digeser",
+          "Penyorotan sintaks kode dengan tombol salin",
+          "Ekspor dokumen ke .md, .html mandiri, dan cetak/PDF",
+          "Tema gelap dan terang bergaya Ubuntu Yaru",
+          "Dukungan ganti bahasa otomatis Indonesia dan Inggris"
+        ]
+      }
+    </script>
     <script>
       (function () {
         var theme = 'dark';
@@ -269,7 +342,14 @@
           <span id="save-indicator" class="save-badge">Tersimpan otomatis</span>
         </div>
         <div id="preview-scroll" class="preview-scroll">
-          <article id="md-output" class="markdown-body"></article>
+          <article id="md-output" class="markdown-body">
+            <noscript>
+              <h1>MD Viewer — Pembaca &amp; Editor Markdown Online Cepat</h1>
+              <p>
+                Buka, tulis, pratinjau langsung, dan ekspor dokumen Markdown (.md, HTML mandiri, dan PDF) dengan daftar isi otomatis, panel split fleksibel, penyorotan sintaks kode, serta tema gelap dan terang bergaya Ubuntu Yaru. Aktifkan JavaScript di peramban untuk menggunakan editor interaktif.
+              </p>
+            </noscript>
+          </article>
         </div>
       </section>
     </main>
