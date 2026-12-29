@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MD Viewer | Halaman Tidak Ditemukan</title>
+    <meta name="theme-color" content="#1e1e1e" />
+    <meta name="color-scheme" content="dark" />
+    <script>
+      (function () {
+        var theme = 'dark';
+        try {
+          var saved = localStorage.getItem('adi_lp_theme');
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          }
+        } catch (_err) {
+          theme = 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        var bg = theme === 'light' ? '#fafafa' : '#1e1e1e';
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', bg);
+        var cs = document.querySelector('meta[name="color-scheme"]');
+        if (cs) cs.setAttribute('content', theme);
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Ubuntu+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/yaru.css" />
+  </head>
+  <body class="error-page-body">
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <a href="/" class="brand" aria-label="MD Viewer Beranda">
+          <img src="/favicon.svg" alt="" class="brand-logo" width="28" height="28" />
+          <span class="brand-name">MD Viewer</span>
+        </a>
+        <div class="topbar-actions">
+          <button
+            type="button"
+            id="error-theme-toggle"
+            class="theme-toggle"
+            aria-label="Ganti ke mode terang"
+            title="Ganti ke mode terang"
+          >
+            <span id="error-theme-icon" aria-hidden="true">☀️</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="error-main">
+      <section class="error-card">
+        <p class="error-code">KODE 404</p>
+        <h1 class="error-title">Halaman tidak ditemukan</h1>
+        <p class="error-desc">
+          Alamat yang Anda tuju tidak tersedia atau telah dipindahkan. Kembali ke ruang kerja utama untuk melanjutkan membaca dan menyunting dokumen Markdown Anda.
+        </p>
+        <div class="error-actions">
+          <a href="/" class="btn btn-primary">Kembali ke MD Viewer</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer" role="contentinfo">
+      <p class="footer-left">MD Viewer — Pembaca &amp; editor Markdown cepat bergaya Ubuntu Yaru.</p>
+      <p class="footer-right">
+        dev by:
+        <a
+          href="https://adi-muhamad.my.id"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >adi-muhamad.my.id</a>
+      </p>
+    </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('error-theme-toggle');
+        var icon = document.getElementById('error-theme-icon');
+        if (!btn || !icon) return;
+        function sync() {
+          var current = document.documentElement.getAttribute('data-theme') || 'dark';
+          var isDark = current === 'dark';
+          icon.textContent = isDark ? '☀️' : '🌙';
+          var label = isDark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap';
+          btn.setAttribute('aria-label', label);
+          btn.setAttribute('title', label);
+          var bg = isDark ? '#1e1e1e' : '#fafafa';
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.setAttribute('content', bg);
+          var cs = document.querySelector('meta[name="color-scheme"]');
+          if (cs) cs.setAttribute('content', current);
+        }
+        sync();
+        btn.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') || 'dark';
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('adi_lp_theme', next);
+          } catch (_err) {}
+          sync();
+        });
+      })();
+    </script>
+  </body>
+</html>

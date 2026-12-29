@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MD Viewer | Split</title>
+    <meta
+      name="description"
+      content="Pembaca dan editor Markdown cepat dengan pratinjau langsung, daftar isi otomatis, dan tema gelap/terang bergaya Ubuntu Yaru."
+    />
+    <meta property="og:title" content="MD Viewer | Pembaca &amp; Editor Markdown" />
+    <meta
+      property="og:description"
+      content="Buka, tulis, pratinjau, dan ekspor dokumen Markdown dengan nyaman langsung dari peramban."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="MD Viewer | Pembaca &amp; Editor Markdown" />
+    <meta
+      name="twitter:description"
+      content="Buka, tulis, pratinjau, dan ekspor dokumen Markdown dengan nyaman langsung dari peramban."
+    />
+    <meta name="theme-color" content="#1e1e1e" />
+    <meta name="color-scheme" content="dark" />
+    <script>
+      (function () {
+        var theme = 'dark';
+        try {
+          var saved = localStorage.getItem('adi_lp_theme');
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          }
+        } catch (_err) {
+          theme = 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        var bg = theme === 'light' ? '#fafafa' : '#1e1e1e';
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', bg);
+        var cs = document.querySelector('meta[name="color-scheme"]');
+        if (cs) cs.setAttribute('content', theme);
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Ubuntu+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/yaru.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#preview-pane">Lewati ke pratinjau dokumen</a>
+
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <a href="#split" class="brand" aria-label="MD Viewer Beranda">
+            <img src="/favicon.svg" alt="" class="brand-logo" width="28" height="28" />
+            <span class="brand-name">MD Viewer</span>
+          </a>
+          <label class="filename-pill" title="Ubah nama berkas dokumen">
+            <span class="sr-only">Nama berkas</span>
+            <input
+              id="file-name-input"
+              class="filename-input"
+              type="text"
+              value="panduan-md-viewer.md"
+              spellcheck="false"
+              maxlength="120"
+              aria-label="Nama berkas dokumen"
+            />
+          </label>
+        </div>
+
+        <nav class="mode-tabs" aria-label="Mode tampilan">
+          <button type="button" class="mode-tab is-active" data-mode="split" aria-pressed="true">
+            Split
+          </button>
+          <button type="button" class="mode-tab" data-mode="editor" aria-pressed="false">
+            Editor
+          </button>
+          <button type="button" class="mode-tab" data-mode="preview" aria-pressed="false">
+            Pratinjau
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" id="toc-toggle-btn" class="btn btn-ghost" aria-expanded="true" aria-controls="toc-panel" title="Tampilkan atau sembunyikan daftar isi">
+            <span class="btn-icon" aria-hidden="true">📑</span>
+            <span class="btn-label">Daftar Isi</span>
+          </button>
+
+          <button type="button" id="open-file-btn" class="btn btn-secondary" title="Buka berkas Markdown dari perangkat">
+            <span class="btn-icon" aria-hidden="true">📂</span>
+            <span class="btn-label">Buka</span>
+          </button>
+          <input
+            id="file-input"
+            type="file"
+            accept=".md,.markdown,.txt,text/markdown,text/plain"
+            class="sr-only"
+          />
+
+          <label class="sample-wrap" title="Muat contoh dokumen">
+            <span class="sr-only">Pilih contoh dokumen</span>
+            <select id="sample-select" class="select-control" aria-label="Pilih contoh dokumen">
+              <option value="">Contoh...</option>
+              <option value="panduan">Panduan MD Viewer</option>
+              <option value="rapat">Catatan Rapat Tim</option>
+              <option value="readme">Dokumentasi Proyek</option>
+            </select>
+          </label>
+
+          <div class="export-group" role="group" aria-label="Ekspor dokumen">
+            <button type="button" id="export-md-btn" class="btn btn-ghost btn-compact" title="Unduh berkas Markdown (.md)">
+              .md
+            </button>
+            <button type="button" id="export-html-btn" class="btn btn-ghost btn-compact" title="Unduh berkas HTML mandiri (.html)">
+              .html
+            </button>
+            <button type="button" id="print-btn" class="btn btn-ghost btn-compact" title="Cetak atau simpan sebagai PDF">
+              Cetak
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Ganti ke mode terang"
+            title="Ganti ke mode terang"
+          >
+            <span id="theme-toggle-icon" aria-hidden="true">☀️</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="workspace" class="workspace mode-split" data-toc-open="true">
+      <aside id="toc-panel" class="toc-panel" aria-label="Panel daftar isi">
+        <div class="panel-header">
+          <span class="panel-eyebrow">Daftar Isi</span>
+          <button type="button" id="toc-close-btn" class="icon-close-btn" aria-label="Tutup daftar isi" title="Tutup daftar isi">
+            ×
+          </button>
+        </div>
+        <nav id="toc-nav" class="toc-nav" aria-label="Daftar isi dokumen">
+          <p class="toc-empty">Belum ada judul dalam dokumen.</p>
+        </nav>
+      </aside>
+
+      <section id="editor-pane" class="pane editor-pane" aria-label="Editor Markdown">
+        <div class="panel-header">
+          <span class="panel-eyebrow">Editor Markdown</span>
+          <div class="editor-header-actions">
+            <button type="button" id="copy-md-btn" class="btn btn-ghost btn-xs" title="Salin teks Markdown">
+              Salin
+            </button>
+            <button type="button" id="clear-btn" class="btn btn-ghost btn-xs btn-danger-hover" title="Kosongkan isi editor">
+              Kosongkan
+            </button>
+          </div>
+        </div>
+
+        <div class="format-toolbar" role="toolbar" aria-label="Alat format Markdown">
+          <button type="button" class="tool-btn" data-action="h2" title="Judul bagian (H2)">H2</button>
+          <button type="button" class="tool-btn" data-action="bold" title="Tebal (Ctrl+B)"><strong>B</strong></button>
+          <button type="button" class="tool-btn" data-action="italic" title="Miring (Ctrl+I)"><em>I</em></button>
+          <button type="button" class="tool-btn" data-action="code" title="Kode sebaris">&lt;/&gt;</button>
+          <button type="button" class="tool-btn" data-action="codeblock" title="Blok kode">Blok</button>
+          <button type="button" class="tool-btn" data-action="quote" title="Kutipan">❝</button>
+          <button type="button" class="tool-btn" data-action="list" title="Daftar poin">• Daftar</button>
+          <button type="button" class="tool-btn" data-action="task" title="Daftar tugas">☑ Tugas</button>
+          <button type="button" class="tool-btn" data-action="table" title="Sisipkan tabel">Tabel</button>
+          <button type="button" class="tool-btn" data-action="link" title="Sisipkan tautan">Tautan</button>
+        </div>
+
+        <label class="sr-only" for="md-input">Isi dokumen Markdown</label>
+        <textarea
+          id="md-input"
+          class="md-textarea"
+          placeholder="Tulis Markdown di sini, atau seret berkas .md ke jendela ini..."
+          spellcheck="false"
+          autocomplete="off"
+        ></textarea>
+      </section>
+
+      <section
+        id="preview-pane"
+        class="pane preview-pane"
+        tabindex="0"
+        role="region"
+        aria-label="Pratinjau dokumen Markdown"
+      >
+        <div class="panel-header">
+          <span class="panel-eyebrow">Pratinjau Dokumen</span>
+          <span id="save-indicator" class="save-badge">Tersimpan otomatis</span>
+        </div>
+        <div id="preview-scroll" class="preview-scroll">
+          <article id="md-output" class="markdown-body"></article>
+        </div>
+      </section>
+    </main>
+
+    <div class="status-strip" role="status" aria-live="polite">
+      <div class="status-metrics">
+        <span id="stat-words">0 kata</span>
+        <span class="status-sep" aria-hidden="true">•</span>
+        <span id="stat-chars">0 karakter</span>
+        <span class="status-sep" aria-hidden="true">•</span>
+        <span id="stat-lines">0 baris</span>
+        <span class="status-sep" aria-hidden="true">•</span>
+        <span id="stat-readtime">~1 mnt baca</span>
+      </div>
+      <label class="sync-toggle">
+        <input type="checkbox" id="sync-scroll-checkbox" checked />
+        <span>Gulir sinkron</span>
+      </label>
+    </div>
+
+    <footer class="app-footer" role="contentinfo">
+      <p class="footer-left">MD Viewer — Pembaca &amp; editor Markdown cepat bergaya Ubuntu Yaru.</p>
+      <p class="footer-right">
+        dev by:
+        <a
+          href="https://adi-muhamad.my.id"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >adi-muhamad.my.id</a>
+      </p>
+    </footer>
+
+    <div id="drop-overlay" class="drop-overlay" hidden aria-hidden="true">
+      <div class="drop-card">
+        <div class="drop-icon" aria-hidden="true">📄</div>
+        <p class="drop-title">Lepaskan berkas Markdown di sini</p>
+        <p class="drop-sub">Mendukung format <code>.md</code>, <code>.markdown</code>, dan <code>.txt</code></p>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

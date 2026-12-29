@@ -1,0 +1,19 @@
+{
+  "name": "MD Viewer | Pembaca & Editor Markdown",
+  "short_name": "MD Viewer",
+  "description": "Pembaca dan editor Markdown cepat dengan pratinjau langsung bergaya Ubuntu Yaru.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1e1e1e",
+  "theme_color": "#1e1e1e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

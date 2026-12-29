@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MD Viewer">
+  <defs>
+    <linearGradient id="yaru-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e95420"/>
+      <stop offset="100%" stop-color="#77216f"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#yaru-grad)"/>
+  <rect x="9" y="9" width="46" height="46" rx="10" fill="#1e1e1e" fill-opacity="0.22"/>
+  <path d="M16 42V22h6l6 8.5L34 22h6v20h-6V31.5l-6 8-6-8V42h-6zm32-11h-4v11h-5V31h-4l6.5-9 6.5 9z" fill="#f7f7f7"/>
+</svg>
