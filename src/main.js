@@ -7,8 +7,12 @@ const STORAGE_KEYS = {
   theme: 'adi_lp_theme',
   content: 'md_viewer_content_v1',
   filename: 'md_viewer_filename_v1',
-  syncScroll: 'md_viewer_sync_scroll_v1'
+  syncScroll: 'md_viewer_sync_scroll_v1',
+  splitRatio: 'md_viewer_split_ratio_v1'
 };
+
+const MIN_SPLIT_PCT = 20;
+const MAX_SPLIT_PCT = 80;
 
 const MODE_LABELS = {
   split: 'Split',
@@ -19,6 +23,9 @@ const MODE_LABELS = {
 // Elements
 const htmlEl = document.documentElement;
 const workspaceEl = document.getElementById('workspace');
+const editorPane = document.getElementById('editor-pane');
+const previewPane = document.getElementById('preview-pane');
+const splitResizer = document.getElementById('split-resizer');
 const mdInput = document.getElementById('md-input');
 const mdOutput = document.getElementById('md-output');
 const previewScroll = document.getElementById('preview-scroll');
@@ -769,9 +776,121 @@ previewScroll.addEventListener('scroll', () => {
   });
 });
 
+// Split pane resizer
+let currentSplitPct = 50;
+let dragState = null;
+
+function applySplitRatio(pct, persist = false) {
+  const clamped = Math.min(MAX_SPLIT_PCT, Math.max(MIN_SPLIT_PCT, Math.round(pct * 100) / 100));
+  currentSplitPct = clamped;
+  const rightPct = Math.round((100 - clamped) * 100) / 100;
+
+  workspaceEl.style.setProperty('--editor-fr', `${clamped}fr`);
+  workspaceEl.style.setProperty('--preview-fr', `${rightPct}fr`);
+
+  if (splitResizer) {
+    splitResizer.setAttribute('aria-valuenow', String(Math.round(clamped)));
+  }
+
+  if (persist) {
+    writeStorage(STORAGE_KEYS.splitRatio, String(clamped));
+  }
+}
+
+if (splitResizer && editorPane && previewPane) {
+  splitResizer.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || window.innerWidth <= 768 || currentMode !== 'split') return;
+    event.preventDefault();
+
+    const left = editorPane.getBoundingClientRect().left;
+    const right = previewPane.getBoundingClientRect().right;
+    const resizerWidth = splitResizer.getBoundingClientRect().width || 8;
+    const availableWidth = right - left - resizerWidth;
+
+    dragState = {
+      pointerId: event.pointerId,
+      left,
+      resizerWidth,
+      availableWidth
+    };
+
+    try {
+      splitResizer.setPointerCapture(event.pointerId);
+    } catch {
+      // Ignore if pointer capture is unsupported
+    }
+    splitResizer.classList.add('is-dragging');
+    document.body.classList.add('is-resizing-split');
+  });
+
+  splitResizer.addEventListener('pointermove', (event) => {
+    if (!dragState || event.pointerId !== dragState.pointerId || dragState.availableWidth <= 0) return;
+    const rawPct = ((event.clientX - dragState.left - dragState.resizerWidth / 2) / dragState.availableWidth) * 100;
+    applySplitRatio(rawPct, false);
+  });
+
+  const endDrag = (event) => {
+    if (!dragState || (event && event.pointerId !== dragState.pointerId)) return;
+    const pointerId = dragState.pointerId;
+    dragState = null;
+
+    try {
+      if (splitResizer.hasPointerCapture(pointerId)) {
+        splitResizer.releasePointerCapture(pointerId);
+      }
+    } catch {
+      // Ignore release errors
+    }
+    splitResizer.classList.remove('is-dragging');
+    document.body.classList.remove('is-resizing-split');
+    applySplitRatio(currentSplitPct, true);
+  };
+
+  splitResizer.addEventListener('pointerup', endDrag);
+  splitResizer.addEventListener('pointercancel', endDrag);
+
+  splitResizer.addEventListener('dblclick', () => {
+    applySplitRatio(50, true);
+    showToast('Proporsi panel dikembalikan ke 50:50.');
+  });
+
+  splitResizer.addEventListener('keydown', (event) => {
+    const step = event.shiftKey ? 5 : 2;
+    switch (event.key) {
+      case 'ArrowLeft':
+        event.preventDefault();
+        applySplitRatio(currentSplitPct - step, true);
+        break;
+      case 'ArrowRight':
+        event.preventDefault();
+        applySplitRatio(currentSplitPct + step, true);
+        break;
+      case 'Home':
+        event.preventDefault();
+        applySplitRatio(MIN_SPLIT_PCT, true);
+        break;
+      case 'End':
+        event.preventDefault();
+        applySplitRatio(MAX_SPLIT_PCT, true);
+        break;
+      case 'Enter':
+      case '0':
+        event.preventDefault();
+        applySplitRatio(50, true);
+        showToast('Proporsi panel dikembalikan ke 50:50.');
+        break;
+      default:
+        break;
+    }
+  });
+}
+
 // Initialize app
 function init() {
   applyTheme(getCurrentTheme(), false);
+
+  const savedSplit = Number.parseFloat(readStorage(STORAGE_KEYS.splitRatio, '50'));
+  applySplitRatio(Number.isFinite(savedSplit) ? savedSplit : 50, false);
 
   const initialMode = resolveInitialMode();
   setMode(initialMode, false);
