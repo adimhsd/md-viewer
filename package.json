@@ -1,9 +1,18 @@
 {
   "name": "md-viewer",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
   "description": "Pembaca dan editor Markdown cepat bergaya Ubuntu Yaru",
+  "license": "MIT",
+  "author": "Adi Muhamad Muhsidi <adimhsd@gmail.com> (https://adi-muhamad.my.id)",
+  "homepage": "https://md-viewer.cloud.run/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adimhsd/md-viewer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adimhsd/md-viewer/issues"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

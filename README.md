@@ -1,10 +1,26 @@
 # MD Viewer
 
-Pembaca dan editor **Markdown** cepat bergaya **Ubuntu Yaru** (`adi-yaru-theme`) dengan pratinjau langsung, daftar isi otomatis, panel *split* yang bisa digeser, dukungan tema gelap/terang, serta tombol ganti bahasa otomatis **IN / ENG**.
+[![License: MIT](https://img.shields.io/badge/License-MIT-e95420.svg)](./LICENSE)
+[![Live Demo](https://img.shields.io/badge/Demo-md--viewer.cloud.run-77216f.svg)](https://md-viewer.cloud.run/)
+[![Open Source](https://img.shields.io/badge/Open%20Source-Yes-26a269.svg)](https://github.com/adimhsd/md-viewer)
+
+Pembaca dan editor **Markdown** *open source* yang cepat bergaya **Ubuntu Yaru** (`adi-yaru-theme`) dengan pratinjau langsung, daftar isi otomatis, panel *split* yang bisa digeser, dukungan tema gelap/terang, serta tombol ganti bahasa otomatis **IN / ENG**.
+
+## Demo Langsung
+
+Coba langsung aplikasi MD Viewer di peramban Anda:
+
+- **[https://md-viewer.cloud.run/](https://md-viewer.cloud.run/)**
 
 ## Tampilan Aplikasi
 
-![Tampilan MD Viewer](./docs/screenshot-preview.png)
+### Mode Gelap (Bawaan)
+
+![Tampilan MD Viewer Mode Gelap](./docs/screenshot-dark.png)
+
+### Mode Terang
+
+![Tampilan MD Viewer Mode Terang](./docs/screenshot-preview.png)
 
 ## Fitur Utama
 
@@ -59,10 +75,14 @@ Pembaca dan editor **Markdown** cepat bergaya **Ubuntu Yaru** (`adi-yaru-theme`)
 ```text
 md-viewer/
 ├── docs/
-│   └── screenshot-preview.png   # Tangkapan layar aplikasi untuk README
+│   ├── screenshot-dark.png      # Tangkapan layar mode gelap untuk README
+│   └── screenshot-preview.png   # Tangkapan layar mode terang untuk README
 ├── public/
-│   ├── favicon.svg              # Ikon emblem Ubuntu Orange & Aubergine
-│   └── manifest.webmanifest     # Metadata PWA
+│   ├── favicon.svg              # Ikon aplikasi 'MD' bergaya Ubuntu Orange
+│   ├── manifest.webmanifest     # Metadata PWA
+│   ├── og-preview.png           # Gambar pratinjau Open Graph / media sosial
+│   ├── robots.txt               # Aturan perayapan mesin pencari
+│   └── sitemap.xml              # Peta situs untuk pengindeksan SEO
 ├── src/
 │   ├── lib/
 │   │   ├── samples.js           # Contoh dokumen Markdown Bahasa Indonesia
@@ -76,6 +96,7 @@ md-viewer/
 ├── vite.config.js               # Konfigurasi build multi-halaman
 ├── Dockerfile                   # Container multi-stage Node 24 Alpine
 ├── .gcloudignore                # Filter berkas untuk upload Cloud Run
+├── LICENSE                      # Lisensi MIT
 └── package.json
 ```
 
@@ -165,6 +186,22 @@ gcloud alpha run domain-mappings create \
 ```
 
 > Catatan: Terjemahan otomatis tombol **IN / ENG** memerlukan akses internet ke `translate.google.com`.
+
+## Kontribusi (Open Source)
+
+**MD Viewer** adalah proyek *open source*. Kontribusi dalam bentuk perbaikan bug, peningkatan aksesibilitas, penambahan fitur, maupun penyempurnaan dokumentasi sangat diterima:
+
+1. **Fork** repositori [adimhsd/md-viewer](https://github.com/adimhsd/md-viewer).
+2. Buat *branch* baru untuk perubahan Anda (`git checkout -b feat/nama-fitur`).
+3. Commit perubahan dengan pesan yang jelas (`git commit -m "feat: deskripsi singkat"`).
+4. Push ke *branch* Anda (`git push origin feat/nama-fitur`).
+5. Buka **Pull Request** ke branch `main`.
+
+Menemukan masalah atau punya usulan fitur? Silakan buat laporan baru di halaman [Issues](https://github.com/adimhsd/md-viewer/issues).
+
+## Lisensi
+
+Proyek ini dirilis sebagai perangkat lunak *open source* di bawah **[Lisensi MIT](./LICENSE)** — Copyright (c) 2026 Adi Muhamad Muhsidi. Anda bebas menggunakan, memodifikasi, dan mendistribusikan ulang proyek ini sesuai ketentuan pada berkas [`LICENSE`](./LICENSE).
 
 ---
 

@@ -1,11 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MD Viewer">
   <defs>
-    <linearGradient id="yaru-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#e95420"/>
-      <stop offset="100%" stop-color="#77216f"/>
+    <linearGradient id="ubuntu-orange" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f05d2a"/>
+      <stop offset="100%" stop-color="#d44615"/>
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#yaru-grad)"/>
-  <rect x="9" y="9" width="46" height="46" rx="10" fill="#1e1e1e" fill-opacity="0.22"/>
-  <path d="M16 42V22h6l6 8.5L34 22h6v20h-6V31.5l-6 8-6-8V42h-6zm32-11h-4v11h-5V31h-4l6.5-9 6.5 9z" fill="#f7f7f7"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#ubuntu-orange)"/>
+  <path
+    d="M11 44V20h5l6 10.5L28 20h5v24h-4.5V28.5l-5.7 9.7h-1.6l-5.7-9.7V44H11Z"
+    fill="#ffffff"
+  />
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M37 20h6.5c6.3 0 9.5 4.5 9.5 12s-3.2 12-9.5 12H37V20Zm4.5 4.3v15.4h2c3.5 0 4.9-2.7 4.9-7.7s-1.4-7.7-4.9-7.7h-2Z"
+    fill="#ffffff"
+  />
 </svg>
