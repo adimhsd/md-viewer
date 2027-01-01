@@ -710,8 +710,8 @@ function downloadStandaloneHtml() {
 <style>
 :root{--bg:#fafafa;--surface:#fff;--text:#111;--muted:#3d3d3d;--border:#dcdcdc;--primary:#e95420;--aubergine:#77216f;}
 [data-theme="dark"]{--bg:#1e1e1e;--surface:#2c2c2c;--text:#f7f7f7;--muted:#d4d4d4;--border:#3d3d3d;}
-body{margin:0;padding:2rem 1.25rem;background:var(--bg);color:var(--text);font-family:'Ubuntu',sans-serif;line-height:1.7;}
-article{max-width:78ch;margin:0 auto;background:var(--surface);padding:2rem;border-radius:12px;border:1px solid var(--border);}
+body{margin:0;padding:1.25rem;background:var(--bg);color:var(--text);font-family:'Ubuntu',sans-serif;line-height:1.7;}
+article{width:100%;max-width:none;box-sizing:border-box;margin:0;background:var(--surface);padding:1.5rem;border-radius:12px;border:1px solid var(--border);}
 h1{border-bottom:2px solid var(--primary);padding-bottom:.3em;}
 h2{border-bottom:1px solid var(--border);padding-bottom:.2em;}
 h3{color:var(--aubergine);}
@@ -723,7 +723,7 @@ blockquote{margin:1em 0;padding:.8rem 1rem;border-left:4px solid var(--aubergine
 table{width:100%;border-collapse:collapse;margin:1em 0;}
 th,td{border:1px solid var(--border);padding:.55rem .75rem;text-align:left;}
 .code-copy-btn{display:none;}
-footer{max-width:78ch;margin:1.25rem auto 0;font-family:'Ubuntu Mono',monospace;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
+footer{width:100%;max-width:none;margin:1.25rem 0 0;font-family:'Ubuntu Mono',monospace;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
 footer a{color:var(--primary);font-weight:700;text-decoration:none;}
 </style>
 </head>
