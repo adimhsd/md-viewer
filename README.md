@@ -118,6 +118,7 @@ npm start
 
 Server berjalan di `http://localhost:8080` dengan beberapa endpoint utama:
 - `/` — Aplikasi utama MD Viewer
+- `/api/visits` — Endpoint visitor counter (`GET` membaca total, `POST` mencatat kunjungan per sesi dengan filter bot dan jeda IP)
 - `/health` & `/healthz` — Endpoint pemeriksaan kesehatan (`200 {"status":"ok"}`; gunakan `/health` di Google Cloud Run karena `/healthz` direservasi oleh Google Frontend)
 - Jalur lain yang tidak tersedia mengembalikan status `404` dengan halaman `404.html`
 

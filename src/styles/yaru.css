@@ -1204,8 +1204,42 @@ body.is-resizing-split {
 }
 
 .footer-left,
-.footer-right {
+.footer-credit {
   margin: 0;
+}
+
+.footer-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.footer-visitors {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.footer-visitors-icon {
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.footer-visitors-count {
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.footer-sep {
+  color: var(--text-disabled);
+}
+
+.footer-visitors[hidden],
+.footer-sep[hidden] {
+  display: none;
 }
 
 .footer-link {

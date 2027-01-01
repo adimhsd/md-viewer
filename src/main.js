@@ -9,7 +9,8 @@ const STORAGE_KEYS = {
   filename: 'md_viewer_filename_v1',
   syncScroll: 'md_viewer_sync_scroll_v1',
   splitRatio: 'md_viewer_split_ratio_v1',
-  lang: 'md_viewer_lang_v1'
+  lang: 'md_viewer_lang_v1',
+  visited: 'md_viewer_visited_v1'
 };
 
 const MIN_SPLIT_PCT = 20;
@@ -52,6 +53,9 @@ const statLines = document.getElementById('stat-lines');
 const statReadtime = document.getElementById('stat-readtime');
 const dropOverlay = document.getElementById('drop-overlay');
 const toastContainer = document.getElementById('toast-container');
+const visitorCounterEl = document.getElementById('visitor-counter');
+const visitorCountEl = document.getElementById('visitor-count');
+const visitorSepEl = document.getElementById('visitor-sep');
 const modeTabs = Array.from(document.querySelectorAll('.mode-tab'));
 const toolBtns = Array.from(document.querySelectorAll('.tool-btn'));
 
@@ -1051,6 +1055,54 @@ if (langToggleBtn) {
   });
 }
 
+// Minimalist footer visitor counter (1 count per browser session)
+async function initVisitorCounter() {
+  if (!visitorCounterEl || !visitorCountEl) {
+    return;
+  }
+
+  let alreadyCounted = false;
+  try {
+    alreadyCounted = window.sessionStorage.getItem(STORAGE_KEYS.visited) === '1';
+  } catch {
+    alreadyCounted = false;
+  }
+
+  const method = alreadyCounted ? 'GET' : 'POST';
+  try {
+    const res = await fetch('/api/visits', {
+      method,
+      headers: { Accept: 'application/json' },
+      credentials: 'same-origin',
+      cache: 'no-store'
+    });
+    if (!res.ok) {
+      return;
+    }
+    const data = await res.json();
+    const total = Number(data?.total);
+    if (!Number.isFinite(total) || total < 0) {
+      return;
+    }
+    if (method === 'POST') {
+      try {
+        window.sessionStorage.setItem(STORAGE_KEYS.visited, '1');
+      } catch {
+        // Ignore restricted sessionStorage errors
+      }
+    }
+    const formatted = new Intl.NumberFormat('id-ID').format(Math.trunc(total));
+    visitorCountEl.textContent = formatted;
+    visitorCounterEl.setAttribute('aria-label', `Total ${formatted} kunjungan`);
+    visitorCounterEl.hidden = false;
+    if (visitorSepEl) {
+      visitorSepEl.hidden = false;
+    }
+  } catch {
+    // Keep footer clean when offline or counter is unavailable
+  }
+}
+
 // Initialize app
 function init() {
   applyTheme(getCurrentTheme(), false);
@@ -1092,6 +1144,8 @@ function init() {
         // Leave button state cleanly reversible if offline
       });
   }
+
+  initVisitorCounter();
 }
 
 init();

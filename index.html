@@ -372,16 +372,27 @@
 
     <footer class="app-footer" role="contentinfo">
       <p class="footer-left">MD Viewer — Pembaca &amp; editor Markdown cepat bergaya Ubuntu Yaru.</p>
-      <p class="footer-right">
-        dev by:
-        <a
-          href="https://adi-muhamad.my.id"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="footer-link notranslate"
-          translate="no"
-        >adi-muhamad.my.id</a>
-      </p>
+      <div class="footer-right">
+        <span id="visitor-counter" class="footer-visitors" hidden title="Total kunjungan" aria-label="Total kunjungan">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="footer-visitors-icon">
+            <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span id="visitor-count" class="footer-visitors-count notranslate" translate="no">0</span>
+          <span>kunjungan</span>
+        </span>
+        <span id="visitor-sep" class="footer-sep" hidden aria-hidden="true">•</span>
+        <p class="footer-credit">
+          dev by:
+          <a
+            href="https://adi-muhamad.my.id"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link notranslate"
+            translate="no"
+          >adi-muhamad.my.id</a>
+        </p>
+      </div>
     </footer>
 
     <div id="drop-overlay" class="drop-overlay" hidden aria-hidden="true">

@@ -1,0 +1,52 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Database: md-viewer-db (Cloud Firestore Enterprise, project: reflected-stream-93zd3)
+//
+// Collection: site_metrics
+// Document ID: visitors
+// Fields:
+//   - total: int (required, >= 0) - Cumulative visitor count, atomically
+//       incremented by +1 server-side via Firestore REST updateTransforms.
+//   - updatedAt: timestamp (required) - Server request timestamp of the
+//       latest increment (setToServerValue: REQUEST_TIME).
+//
+// ===============================================================
+// Access Matrix
+// ===============================================================
+//
+// All Firestore reads and atomic increments are performed exclusively
+// server-side by server.mjs (/api/visits) using the Cloud Run service
+// account's IAM-authenticated OAuth2 token, which bypasses client
+// Firestore Security Rules.
+//
+// There is no browser/client Firestore SDK usage in src/, index.html,
+// or 404.html (clients only call same-origin /api/visits).
+//
+// - site_metrics/{metricId}:
+//     get, list, create, update, delete -> DENIED (all clients)
+// - /{document=**} (default fallback, including any subcollections):
+//     get, list, create, update, delete -> DENIED (all clients)
+//
+// Note: If client-side Firestore SDK access is introduced in the future,
+// add domain validators (isValidX) called on both create and update,
+// strict authentication/authorization checks, and size/type constraints.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Server-only visitor metrics: deny all direct client access.
+    match /site_metrics/{metricId} {
+      allow read, write: if false;
+    }
+
+    // Default deny fallback for all other collections and subcollections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
